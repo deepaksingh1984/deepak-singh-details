@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My vCard QR Generator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body { font-family: system-ui, sans-serif; padding: 20px; max-width: 500px; margin: auto; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; }
+        input { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        
+        button { width: 100%; padding: 12px; background: #0056b3; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        button:hover { background: #004494; }
+        
+        /* New styling for the download button */
+        #downloadBtn { background: #28a745; margin-top: 15px; display: none; }
+        #downloadBtn:hover { background: #218838; }
+
+        #qrcode { margin-top: 30px; display: flex; justify-content: center; }
+        
+        /* Force the massive 1000px QR code to look normal-sized on screen */
+        #qrcode canvas, #qrcode img {
+            width: 250px !important;
+            height: 250px !important;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>vCard QR Code Generator</h2>
+    
+    <div class="form-group">
+        <label>First Name</label>
+        <input type="text" id="firstName" placeholder="e.g., John">
+    </div>
+    <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" id="lastName" placeholder="e.g., Doe">
+    </div>
+    <div class="form-group">
+        <label>Work Phone</label>
+        <input type="text" id="workPhone" placeholder="+91 00000 00000">
+    </div>
+    <div class="form-group">
+        <label>Work Email</label>
+        <input type="email" id="workEmail" placeholder="you@binarisoftware.com">
+    </div>
+
+    <button onclick="generateVCard()">1. Generate QR Code</button>
+    
+    <!-- The QR Code will render inside this div -->
+    <div id="qrcode"></div>
+
+    <!-- Hidden until the QR code is generated -->
+    <button id="downloadBtn" onclick="downloadQR()">2. Download High-Res PNG</button>
+
+    <script>
+        // Generate at 1000x1000 for crisp, professional printing
+        let qrcode = new QRCode(document.getElementById("qrcode"), {
+            width: 1000, 
+            height: 1000,
+            colorDark : "#000000",
+            colorLight : "#ffffff",
+            correctLevel : QRCode.CorrectLevel.M 
+        });
+
+        function generateVCard() {
+            const fn = document.getElementById("firstName").value;
+            const ln = document.getElementById("lastName").value;
+            const phone = document.getElementById("workPhone").value;
+            const email = document.getElementById("workEmail").value;
+            
+            const vcardText = `BEGIN:VCARD\nVERSION:3.0\nN:${ln};${fn};;;\nFN:${fn} ${ln}\nORG:Binari Software\nTITLE:Founder & CEO\nTEL;TYPE=WORK,VOICE:${phone}\nEMAIL;TYPE=WORK:${email}\nURL:https://binarisoftware.com\nURL:https://novuscompliance.com\nADR;TYPE=WORK:;;;Pune;Maharashtra;;India\nEND:VCARD`;
+
+            qrcode.clear(); 
+            qrcode.makeCode(vcardText); 
+
+            // Show the download button after a tiny delay to ensure rendering is finished
+            setTimeout(() => {
+                document.getElementById("downloadBtn").style.display = "block";
+            }, 100);
+        }
+
+        // New function to extract the image data and force a download
+        function downloadQR() {
+            // The library creates either a canvas or an img tag depending on the browser
+            const canvas = document.querySelector("#qrcode canvas");
+            const img = document.querySelector("#qrcode img");
+            let imageSrc = "";
+
+            if (canvas && canvas.toDataURL) {
+                // Extract the raw image data as a PNG string
+                imageSrc = canvas.toDataURL("image/png");
+            } else if (img && img.src) {
+                // Fallback for some mobile browsers
+                imageSrc = img.src;
+            }
+
+            if (!imageSrc) {
+                alert("Please generate a QR code first.");
+                return;
+            }
+
+            // Create an invisible HTML link, click it, and delete it
+            const link = document.createElement("a");
+            link.href = imageSrc;
+            link.download = "binari-vcard-qr.png";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+</html>
