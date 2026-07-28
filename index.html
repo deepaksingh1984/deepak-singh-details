@@ -3,61 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My vCard QR Generator</title>
+    <title>My Comprehensive vCard QR Generator</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <style>
-        body { font-family: system-ui, sans-serif; padding: 20px; max-width: 500px; margin: auto; }
-        .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 14px; }
-        input { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        body { font-family: system-ui, sans-serif; padding: 20px; max-width: 700px; margin: auto; background: #f9f9f9; }
+        .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h2 { margin-top: 0; color: #333; border-bottom: 2px solid #eee; padding-bottom: 10px; }
         
-        button { width: 100%; padding: 12px; background: #0056b3; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; font-weight: bold; }
+        /* 2-Column Grid Layout for the form */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 25px; }
+        .form-group { display: flex; flex-direction: column; }
+        .full-width { grid-column: span 2; }
+        
+        label { margin-bottom: 5px; font-weight: 600; font-size: 13px; color: #555; }
+        input { padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
+        input:focus { outline: none; border-color: #0056b3; box-shadow: 0 0 0 2px rgba(0,86,179,0.2); }
+        
+        .section-title { grid-column: span 2; margin: 15px 0 5px 0; font-size: 16px; color: #222; font-weight: bold; }
+
+        button { width: 100%; padding: 14px; background: #0056b3; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; font-weight: bold; transition: background 0.2s; }
         button:hover { background: #004494; }
         
-        /* New styling for the download button */
         #downloadBtn { background: #28a745; margin-top: 15px; display: none; }
         #downloadBtn:hover { background: #218838; }
 
-        #qrcode { margin-top: 30px; display: flex; justify-content: center; }
-        
-        /* Force the massive 1000px QR code to look normal-sized on screen */
-        #qrcode canvas, #qrcode img {
-            width: 250px !important;
-            height: 250px !important;
-        }
+        #qrcode { margin-top: 30px; display: flex; justify-content: center; padding: 20px; background: white; border-radius: 8px; }
+        #qrcode canvas, #qrcode img { width: 250px !important; height: 250px !important; }
     </style>
 </head>
 <body>
 
-    <h2>vCard QR Code Generator</h2>
-    
-    <div class="form-group">
-        <label>First Name</label>
-        <input type="text" id="firstName" value="Deepak">
-    </div>
-    <div class="form-group">
-        <label>Last Name</label>
-        <input type="text" id="lastName" value="Singh">
-    </div>
-    <div class="form-group">
-        <label>Work Phone</label>
-        <input type="text" id="workPhone" value="+918888484178">
-    </div>
-    <div class="form-group">
-        <label>Work Email</label>
-        <input type="email" id="workEmail" value="deepak@binari-software.com">
-    </div>
+    <div class="container">
+        <h2>vCard QR Code Generator</h2>
+        
+        <div class="form-grid">
+            <!-- Personal Info -->
+            <div class="section-title">Personal Details</div>
+            <div class="form-group"><label>First Name *</label><input type="text" id="firstName" placeholder="First"></div>
+            <div class="form-group"><label>Last Name *</label><input type="text" id="lastName" placeholder="Last"></div>
+            
+            <!-- Professional Info -->
+            <div class="section-title">Professional Details</div>
+            <div class="form-group"><label>Company</label><input type="text" id="company" value="Binari Software"></div>
+            <div class="form-group"><label>Job Title</label><input type="text" id="jobTitle" value="Founder & CEO"></div>
+            
+            <!-- Contact Info -->
+            <div class="section-title">Contact Numbers & Email</div>
+            <div class="form-group"><label>Work Phone</label><input type="tel" id="workPhone" placeholder="+91..."></div>
+            <div class="form-group"><label>Personal Phone</label><input type="tel" id="personalPhone" placeholder="+91..."></div>
+            <div class="form-group"><label>Work Email</label><input type="email" id="workEmail" placeholder="name@binarisoftware.com"></div>
+            <div class="form-group"><label>Personal Email</label><input type="email" id="personalEmail" placeholder="name@gmail.com"></div>
+            
+            <!-- Websites -->
+            <div class="section-title">Websites</div>
+            <div class="form-group"><label>Primary Website</label><input type="url" id="website1" value="https://binarisoftware.com"></div>
+            <div class="form-group"><label>Secondary Website</label><input type="url" id="website2" value="https://novuscompliance.com"></div>
 
-    <button onclick="generateVCard()">1. Generate QR Code</button>
-    
-    <!-- The QR Code will render inside this div -->
-    <div id="qrcode"></div>
+            <!-- Address -->
+            <div class="section-title">Office Address</div>
+            <div class="form-group full-width"><label>Street Address</label><input type="text" id="street" placeholder="123 Tech Park, Phase 1"></div>
+            <div class="form-group"><label>City</label><input type="text" id="city" value="Pune"></div>
+            <div class="form-group"><label>State/Province</label><input type="text" id="state" value="Maharashtra"></div>
+            <div class="form-group"><label>Postal Code</label><input type="text" id="zip" placeholder="411001"></div>
+            <div class="form-group"><label>Country</label><input type="text" id="country" value="India"></div>
+        </div>
 
-    <!-- Hidden until the QR code is generated -->
-    <button id="downloadBtn" onclick="downloadQR()">2. Download High-Res PNG</button>
+        <button onclick="generateVCard()">1. Generate QR Code</button>
+        <div id="qrcode"></div>
+        <button id="downloadBtn" onclick="downloadQR()">2. Download High-Res PNG</button>
+    </div>
 
     <script>
-        // Generate at 1000x1000 for crisp, professional printing
         let qrcode = new QRCode(document.getElementById("qrcode"), {
             width: 1000, 
             height: 1000,
@@ -67,46 +83,77 @@
         });
 
         function generateVCard() {
-            const fn = document.getElementById("firstName").value;
-            const ln = document.getElementById("lastName").value;
-            const phone = document.getElementById("workPhone").value;
-            const email = document.getElementById("workEmail").value;
-            
-            const vcardText = `BEGIN:VCARD\nVERSION:3.0\nN:${ln};${fn};;;\nFN:${fn} ${ln}\nORG:Binari Software\nTITLE:Founder & CEO\nTEL;TYPE=WORK,VOICE:${phone}\nEMAIL;TYPE=WORK:${email}\nURL:https://binarisoftware.com\nURL:https://novuscompliance.com\nADR;TYPE=WORK:;;;Pune;Maharashtra;;India\nEND:VCARD`;
+            // Fetch all values
+            const fn = document.getElementById("firstName").value.trim();
+            const ln = document.getElementById("lastName").value.trim();
+            const company = document.getElementById("company").value.trim();
+            const title = document.getElementById("jobTitle").value.trim();
+            const workPhone = document.getElementById("workPhone").value.trim();
+            const personalPhone = document.getElementById("personalPhone").value.trim();
+            const workEmail = document.getElementById("workEmail").value.trim();
+            const personalEmail = document.getElementById("personalEmail").value.trim();
+            const web1 = document.getElementById("website1").value.trim();
+            const web2 = document.getElementById("website2").value.trim();
+            const street = document.getElementById("street").value.trim();
+            const city = document.getElementById("city").value.trim();
+            const state = document.getElementById("state").value.trim();
+            const zip = document.getElementById("zip").value.trim();
+            const country = document.getElementById("country").value.trim();
 
+            if(!fn || !ln) {
+                alert("First Name and Last Name are required!");
+                return;
+            }
+
+            // Dynamically build the vCard string. 
+            // It only appends fields if they actually contain text.
+            let vcardText = `BEGIN:VCARD\nVERSION:3.0\nN:${ln};${fn};;;\nFN:${fn} ${ln}\n`;
+            
+            if (company) vcardText += `ORG:${company}\n`;
+            if (title) vcardText += `TITLE:${title}\n`;
+            if (workPhone) vcardText += `TEL;TYPE=WORK,VOICE:${workPhone}\n`;
+            if (personalPhone) vcardText += `TEL;TYPE=CELL,VOICE:${personalPhone}\n`;
+            if (workEmail) vcardText += `EMAIL;TYPE=WORK:${workEmail}\n`;
+            if (personalEmail) vcardText += `EMAIL;TYPE=HOME:${personalEmail}\n`;
+            
+            // vCard format expects URLs without the https:// prefix if it's already implied, 
+            // but keeping it ensures clickability on all mobile OS variants.
+            if (web1) vcardText += `URL:${web1}\n`;
+            if (web2) vcardText += `URL:${web2}\n`;
+            
+            if (street || city || state || zip || country) {
+                // Address format: PO Box ; Extended Addr ; Street ; City ; State ; Zip ; Country
+                vcardText += `ADR;TYPE=WORK:;;${street};${city};${state};${zip};${country}\n`;
+            }
+            
+            vcardText += `END:VCARD`;
+
+            // Generate graphic
             qrcode.clear(); 
             qrcode.makeCode(vcardText); 
 
-            // Show the download button after a tiny delay to ensure rendering is finished
+            // Reveal download button
             setTimeout(() => {
                 document.getElementById("downloadBtn").style.display = "block";
             }, 100);
         }
 
-        // New function to extract the image data and force a download
         function downloadQR() {
-            // The library creates either a canvas or an img tag depending on the browser
             const canvas = document.querySelector("#qrcode canvas");
             const img = document.querySelector("#qrcode img");
             let imageSrc = "";
 
             if (canvas && canvas.toDataURL) {
-                // Extract the raw image data as a PNG string
                 imageSrc = canvas.toDataURL("image/png");
             } else if (img && img.src) {
-                // Fallback for some mobile browsers
                 imageSrc = img.src;
             }
 
-            if (!imageSrc) {
-                alert("Please generate a QR code first.");
-                return;
-            }
+            if (!imageSrc) return;
 
-            // Create an invisible HTML link, click it, and delete it
             const link = document.createElement("a");
             link.href = imageSrc;
-            link.download = "binari-vcard-qr.png";
+            link.download = "my-professional-vcard-qr.png";
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
